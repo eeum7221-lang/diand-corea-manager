@@ -1,4 +1,4 @@
-const CACHE = 'diand-corea-shell-v3';
+const CACHE = 'diand-corea-shell-v4';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './app-icon.svg'];
 
 self.addEventListener('install', event => {
