@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14243a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DIAND 원가">
 <title>디앤꼬레아 | 수입 원가 관리자</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +36,7 @@
     <header class="topbar">
       <button class="mobile-menu" id="menuBtn" aria-label="메뉴 열기">☰</button>
       <div class="breadcrumb">수입 관리 <span>/</span> <b id="crumb">대시보드</b></div>
-      <div class="top-actions"><span class="save-status"><i></i> 자동 저장됨</span><button class="btn btn-light btn-sm" id="exportJson">백업 내보내기 ↓</button></div>
+      <div class="top-actions"><span class="save-status"><i></i> 자동 저장됨</span><button class="btn btn-light btn-sm" id="installAppBtn" hidden>앱 설치</button><button class="btn btn-light btn-sm" id="exportJson">백업 내보내기 ↓</button></div>
     </header>
     <div class="content">
       <section class="page active" id="page-dashboard">
@@ -53,7 +58,7 @@
         <div class="page-heading"><div><div class="eyebrow">PURCHASES</div><h1>사입 품목 관리</h1><p>상품별 옵션, 단가, 수량, HS CODE와 예상 세금을 관리합니다.</p></div><button class="btn btn-primary" id="addItemBtn">＋ 품목 등록</button></div>
         <div class="toolbar"><div class="search"><span>⌕</span><input id="searchInput" placeholder="상품명 또는 HS CODE 검색"></div><div class="toolbar-right"><span class="muted" id="tableCount">0개 품목</span><button class="btn btn-light btn-sm" id="exportCsv">엑셀용 CSV ↓</button></div></div>
         <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>상품 정보</th><th>옵션</th><th class="right">단가</th><th class="right">수량</th><th class="right">사입 합계</th><th>HS CODE</th><th class="right">관세율</th><th class="right">예상 세금</th><th></th></tr></thead><tbody id="itemsTable"><tr><td colspan="9" class="empty">등록된 품목이 없습니다.</td></tr></tbody></table></div></div>
-        <div class="table-foot"><span>※ 금액은 원화 기준으로 입력합니다.</span><b id="purchaseTotal">총 사입 금액 ₩0</b></div>
+         <div class="table-foot"><span>※ 구매 단가는 위안화와 주문별 환율을 사용합니다. 판매단가는 원화로 입력합니다.</span><b id="purchaseTotal">총 사입 금액 ₩0</b></div>
       </section>
 
       <section class="page" id="page-shipping">
@@ -68,7 +73,7 @@
       </section>
 
       <section class="page" id="page-summary">
-        <div class="page-heading"><div><div class="eyebrow">COST ANALYSIS</div><h1>수입 원가 분석</h1><p>전체 수입 비용과 상품별 예상 원가를 확인합니다.</p></div><button class="btn btn-light" id="summaryCsv">원가표 CSV ↓</button></div>
+        <div class="page-heading"><div><div class="eyebrow">COST ANALYSIS</div><h1>수입 원가 분석</h1><p>전체 수입 비용과 상품별 예상 원가를 확인합니다.</p></div><div class="heading-actions"><button class="btn btn-light" id="shareSummary">요약 공유</button><button class="btn btn-light" id="summaryCsv">원가표 CSV ↓</button></div></div>
         <div class="summary-hero"><div><span>예상 총 수입 원가</span><h2 id="summaryTotal">₩0</h2><small>등록 품목 및 배송 설정을 기준으로 산출한 예상치</small></div><div class="hero-icon">₩</div></div>
         <div class="summary-grid"><section class="panel"><div class="panel-head"><h2>비용 상세</h2></div><div class="cost-breakdown" id="costBreakdown"></div></section><section class="panel"><div class="panel-head"><h2>계산 기준</h2></div><div class="basis-list"><div><span>품목 수</span><b id="sumItems">0개</b></div><div><span>총 수량</span><b id="sumUnits">0개</b></div><div><span>총 CBM</span><b id="sumCbm">0.000 CBM</b></div><div><span>배송대행지</span><b id="sumProvider">디앤꼬레아</b></div><div><span>결제 방식</span><b id="sumPayment">착불</b></div></div></section></div>
         <section class="panel product-cost-panel"><div class="panel-head"><div><h2>품목별 원가</h2><p>배송·통관비는 총 CBM 비율로 품목에 배분한 참고값입니다.</p></div></div><div class="table-scroll"><table><thead><tr><th>상품명</th><th class="right">사입금액</th><th class="right">관세</th><th class="right">부가세</th><th class="right">배분 물류비</th><th class="right">예상 품목 원가</th><th class="right">개당 원가</th></tr></thead><tbody id="costTable"><tr><td colspan="7" class="empty">품목을 등록하면 원가 분석이 표시됩니다.</td></tr></tbody></table></div></section>
@@ -83,5 +88,8 @@
 <div class="modal-backdrop" id="itemModal" aria-hidden="true"><div class="modal"><div class="modal-head"><div><div class="eyebrow">ITEM INFORMATION</div><h2 id="modalTitle">사입 품목 등록</h2></div><button class="icon-btn" id="closeModal">✕</button></div><form id="itemForm"><input type="hidden" id="editId"><div class="field-grid"><label class="field full"><span>사입명 / 상품명 *</span><input id="itemName" required placeholder="예: 여성 니트 가디건"></label><label class="field"><span>옵션</span><input id="itemOption" placeholder="브라운 / FREE"></label><label class="field"><span>HS CODE</span><input id="itemHs" placeholder="품목 코드"></label><label class="field"><span>개별 가격 (원) *</span><input id="itemPrice" type="number" min="0" required></label><label class="field"><span>수량 (개) *</span><input id="itemQty" type="number" min="1" required></label><label class="field"><span>개당 CBM</span><input id="itemCbm" type="number" min="0" step=".001" value=".1"></label><label class="field"><span>관세율 (%)</span><input id="itemDuty" type="number" min="0" max="100" step=".1" value="8"></label><label class="field"><span>부가세율 (%)</span><input id="itemVat" type="number" min="0" max="100" step=".1" value="10"></label></div><div class="tax-preview" id="taxPreview">예상 세금 ₩0</div><div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">취소</button><button type="submit" class="btn btn-primary">저장하기</button></div></form></div></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="importFile" accept="application/json" hidden>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+</script>
 <script src="app.js"></script>
 </body></html>

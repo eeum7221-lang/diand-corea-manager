@@ -1,0 +1,14 @@
+{
+  "name": "디앤꼬레아 수입 원가 관리자",
+  "short_name": "DIAND 원가",
+  "description": "사입부터 통관, 국내 배송까지 예상 원가를 관리합니다.",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#14243a",
+  "icons": [
+    { "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
