@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14243a">
+<title>디앤꼬레아 | 수입 원가 관리자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">D</div><div><b>DIAND COREA</b><small>IMPORT MANAGER</small></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>대시보드</button>
+      <button class="nav-item" data-page="purchases"><span class="nav-icon">▤</span>사입 품목 관리</button>
+      <button class="nav-item" data-page="shipping"><span class="nav-icon">⇄</span>배송 · 통관 설정</button>
+      <button class="nav-item" data-page="summary"><span class="nav-icon">◫</span>수입 원가 분석</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">?</div><b>계산 기준 안내</b><p>예상 원가 계산용입니다. 실제 세액은 세관 신고·고지 금액을 확인하세요.</p></div>
+      <div class="profile"><div class="avatar">DC</div><div><b>사업자 관리자</b><small>로컬 작업 공간</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="메뉴 열기">☰</button>
+      <div class="breadcrumb">수입 관리 <span>/</span> <b id="crumb">대시보드</b></div>
+      <div class="top-actions"><span class="save-status"><i></i> 자동 저장됨</span><button class="btn btn-light btn-sm" id="exportJson">백업 내보내기 ↓</button></div>
+    </header>
+    <div class="content">
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading"><div><div class="eyebrow">OVERVIEW</div><h1>수입 원가 대시보드</h1><p>사입부터 통관, 국내 배송까지 한눈에 관리하세요.</p></div><button class="btn btn-primary" data-go="purchases">＋ 사입 품목 추가</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>총 사입 금액</span><span class="stat-icon blue">₩</span></div><strong id="kpiGoods">₩0</strong><small>등록 품목의 단가 × 수량</small></article>
+          <article class="stat-card"><div class="stat-top"><span>예상 관부가세</span><span class="stat-icon purple">%</span></div><strong id="kpiTax">₩0</strong><small>입력한 품목별 세율 기준</small></article>
+          <article class="stat-card"><div class="stat-top"><span>배송·통관 비용</span><span class="stat-icon orange">↗</span></div><strong id="kpiShip">₩0</strong><small>CBM 및 부대비용 기준</small></article>
+          <article class="stat-card total"><div class="stat-top"><span>예상 총 수입 원가</span><span class="stat-icon green">✓</span></div><strong id="kpiTotal">₩0</strong><small>사입 + 세금 + 물류비</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-head"><div><h2>사입 품목 현황</h2><p>현재 등록된 상품과 물류 부피</p></div><button class="text-btn" data-go="purchases">전체 보기 →</button></div><div class="mini-stats"><div><span>등록 품목</span><b id="itemCount">0개</b></div><div><span>총 수량</span><b id="unitCount">0개</b></div><div><span>총 부피</span><b id="cbmCount">0.000 CBM</b></div></div><div id="recentItems" class="recent-list"><div class="empty">등록된 품목이 없습니다.<br>사입 품목을 추가해 주세요.</div></div></section>
+          <section class="panel"><div class="panel-head"><div><h2>비용 구성</h2><p>예상 수입 원가 비중</p></div><span class="pill">실시간 계산</span></div><div class="donut-wrap"><div class="donut" id="donut"><div><b id="donutTotal">₩0</b><small>총 원가</small></div></div></div><div class="legend"><div><i class="dot dot-blue"></i>사입 금액 <b id="legendGoods">₩0</b></div><div><i class="dot dot-purple"></i>관부가세 <b id="legendTax">₩0</b></div><div><i class="dot dot-orange"></i>배송·통관 <b id="legendShip">₩0</b></div></div></section>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><b>계산 전 확인해 주세요</b><p>관세율·부가세율은 품목과 HS CODE에 따라 달라집니다. 기본 세율을 자동 확정하지 않으며, 관세청 품목분류 및 실제 신고 기준으로 확인한 값을 입력해 주세요.</p></div></div>
+      </section>
+
+      <section class="page" id="page-purchases">
+        <div class="page-heading"><div><div class="eyebrow">PURCHASES</div><h1>사입 품목 관리</h1><p>상품별 옵션, 단가, 수량, HS CODE와 예상 세금을 관리합니다.</p></div><button class="btn btn-primary" id="addItemBtn">＋ 품목 등록</button></div>
+        <div class="toolbar"><div class="search"><span>⌕</span><input id="searchInput" placeholder="상품명 또는 HS CODE 검색"></div><div class="toolbar-right"><span class="muted" id="tableCount">0개 품목</span><button class="btn btn-light btn-sm" id="exportCsv">엑셀용 CSV ↓</button></div></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>상품 정보</th><th>옵션</th><th class="right">단가</th><th class="right">수량</th><th class="right">사입 합계</th><th>HS CODE</th><th class="right">관세율</th><th class="right">예상 세금</th><th></th></tr></thead><tbody id="itemsTable"><tr><td colspan="9" class="empty">등록된 품목이 없습니다.</td></tr></tbody></table></div></div>
+        <div class="table-foot"><span>※ 금액은 원화 기준으로 입력합니다.</span><b id="purchaseTotal">총 사입 금액 ₩0</b></div>
+      </section>
+
+      <section class="page" id="page-shipping">
+        <div class="page-heading"><div><div class="eyebrow">LOGISTICS & CUSTOMS</div><h1>배송 · 통관 설정</h1><p>배송대행지별 요금과 부대비용을 직접 수정할 수 있습니다.</p></div><span class="pill green-pill">설정 자동 저장</span></div>
+        <div class="settings-layout">
+          <div class="settings-main">
+            <section class="panel form-panel"><div class="panel-head"><div><h2>배송대행지 기본 설정</h2><p>현재 기준 업체: 디앤꼬레아</p></div><span class="tag">기본 업체</span></div><div class="field-grid"><label class="field full"><span>배송대행지 이름</span><input id="provider" value="디앤꼬레아"></label><label class="field"><span>출발 항구</span><select id="port"><option value="weihai">위해</option><option value="gzs">광저우 / 심천</option><option value="custom">직접 설정</option></select></label><label class="field"><span>해운비 (원 / CBM)</span><input id="freight" type="number" min="0"></label><label class="field"><span>입고지 → 선착항 (원 / CBM)</span><input id="inbound" type="number" min="0"></label><label class="field"><span>결제 방식</span><select id="payment"><option>착불</option><option>선불</option></select></label></div><div class="helper">요금표 기준: 위해 90,000원/CBM, 광저우·심천 120,000~160,000원/CBM. 실제 계약 요금으로 수정해 사용하세요.</div></section>
+            <section class="panel form-panel"><div class="panel-head"><div><h2>통관 및 부대비용</h2><p>건별 고정비용을 입력합니다.</p></div></div><div class="field-grid"><label class="field"><span>관세사 비용 (원)</span><input id="broker" type="number" min="0"></label><label class="field"><span>BL 비용 (원)</span><input id="bl" type="number" min="0"></label><label class="field"><span>핸들링 차지 (원)</span><input id="handling" type="number" min="0"></label><label class="field"><span>원산지 증명 (원)</span><input id="origin" type="number" min="0"></label><label class="field"><span>국내 운송 기준 CBM</span><input id="domesticUnit" type="number" min=".01" step=".01"></label><label class="field"><span>국내 운송비 (원 / 기준 CBM)</span><input id="domesticFee" type="number" min="0"></label></div><label class="check-row"><input id="includeOrigin" type="checkbox"> 원산지 증명 비용 포함</label><div class="helper">기준표: 관세사 30,000원, BL 30,000원, 핸들링 20,000원, 원산지 증명 30,000원, 국내 운송 0.2 CBM당 10,000원. 박스 포장·수량 체크 비용은 별도입니다.</div></section>
+          </div>
+          <aside class="panel estimate-panel"><div class="panel-head"><div><h2>물류비 미리보기</h2><p>현재 등록된 CBM 기준</p></div></div><div class="estimate-number" id="shippingPreview">₩0</div><div class="estimate-lines" id="shippingLines"></div><div class="estimate-note">배송비는 품목별 CBM 합계를 기준으로 계산합니다. 최소 청구 단위·부피 중량·별도 작업비는 업체 청구서에 따라 달라질 수 있습니다.</div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-summary">
+        <div class="page-heading"><div><div class="eyebrow">COST ANALYSIS</div><h1>수입 원가 분석</h1><p>전체 수입 비용과 상품별 예상 원가를 확인합니다.</p></div><button class="btn btn-light" id="summaryCsv">원가표 CSV ↓</button></div>
+        <div class="summary-hero"><div><span>예상 총 수입 원가</span><h2 id="summaryTotal">₩0</h2><small>등록 품목 및 배송 설정을 기준으로 산출한 예상치</small></div><div class="hero-icon">₩</div></div>
+        <div class="summary-grid"><section class="panel"><div class="panel-head"><h2>비용 상세</h2></div><div class="cost-breakdown" id="costBreakdown"></div></section><section class="panel"><div class="panel-head"><h2>계산 기준</h2></div><div class="basis-list"><div><span>품목 수</span><b id="sumItems">0개</b></div><div><span>총 수량</span><b id="sumUnits">0개</b></div><div><span>총 CBM</span><b id="sumCbm">0.000 CBM</b></div><div><span>배송대행지</span><b id="sumProvider">디앤꼬레아</b></div><div><span>결제 방식</span><b id="sumPayment">착불</b></div></div></section></div>
+        <section class="panel product-cost-panel"><div class="panel-head"><div><h2>품목별 원가</h2><p>배송·통관비는 총 CBM 비율로 품목에 배분한 참고값입니다.</p></div></div><div class="table-scroll"><table><thead><tr><th>상품명</th><th class="right">사입금액</th><th class="right">관세</th><th class="right">부가세</th><th class="right">배분 물류비</th><th class="right">예상 품목 원가</th><th class="right">개당 원가</th></tr></thead><tbody id="costTable"><tr><td colspan="7" class="empty">품목을 등록하면 원가 분석이 표시됩니다.</td></tr></tbody></table></div></section>
+        <div class="notice"><span>⚠</span><div><b>실제 통관 세액과 차이가 발생할 수 있습니다.</b><p>이 앱은 입력한 원화 가격을 과세가격의 단순 기초값으로 사용합니다. 실제 과세가격에는 국제운임·보험료 등 조정 항목이 포함될 수 있으며, 관세·부가세 과세표준과 원산지/FTA 적용 여부는 세관 신고 기준을 따릅니다.</p></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-nav"><button class="active" data-page="dashboard"><span>▦</span>홈</button><button data-page="purchases"><span>▤</span>사입</button><button data-page="shipping"><span>⇄</span>배송·통관</button><button data-page="summary"><span>◫</span>원가 분석</button></nav>
+
+<div class="modal-backdrop" id="itemModal" aria-hidden="true"><div class="modal"><div class="modal-head"><div><div class="eyebrow">ITEM INFORMATION</div><h2 id="modalTitle">사입 품목 등록</h2></div><button class="icon-btn" id="closeModal">✕</button></div><form id="itemForm"><input type="hidden" id="editId"><div class="field-grid"><label class="field full"><span>사입명 / 상품명 *</span><input id="itemName" required placeholder="예: 여성 니트 가디건"></label><label class="field"><span>옵션</span><input id="itemOption" placeholder="브라운 / FREE"></label><label class="field"><span>HS CODE</span><input id="itemHs" placeholder="품목 코드"></label><label class="field"><span>개별 가격 (원) *</span><input id="itemPrice" type="number" min="0" required></label><label class="field"><span>수량 (개) *</span><input id="itemQty" type="number" min="1" required></label><label class="field"><span>개당 CBM</span><input id="itemCbm" type="number" min="0" step=".001" value=".1"></label><label class="field"><span>관세율 (%)</span><input id="itemDuty" type="number" min="0" max="100" step=".1" value="8"></label><label class="field"><span>부가세율 (%)</span><input id="itemVat" type="number" min="0" max="100" step=".1" value="10"></label></div><div class="tax-preview" id="taxPreview">예상 세금 ₩0</div><div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">취소</button><button type="submit" class="btn btn-primary">저장하기</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+<script src="app.js"></script>
+</body></html>
